@@ -1,0 +1,39 @@
+/* about.css - page-specific styles. */
+.about-stack{position:relative;padding-right:70px}.about-stack>img:first-child{width:85%;margin-left:0}.detail-img{width:58%;position:absolute;right:0;bottom:-20px;border:8px solid var(--bg)}.project-badge{position:absolute;right:70px;top:25px;background:#20253a;padding:18px 35px;text-align:center}.project-badge strong{font-size:35px;display:block}.project-badge span{font-size:12px;color:#c2c5d1}.about-visual{position:relative;padding:0 55px 50px 0}.about-visual>img:first-child{width:82%}.about-visual .overlap{position:absolute;right:0;bottom:0;width:55%;border:8px solid var(--bg)}
+
+
+/* =========================================================
+   ABOUT PAGE - TABLET & MOBILE POLISH
+   ========================================================= */
+.detail-img,.about-visual .overlap{border-color:#0b0c12}
+@media(max-width:900px){
+  .about-stack{padding-right:35px}
+  .project-badge{right:20px;top:20px;padding:14px 22px}
+  .about-visual{padding:0 30px 40px 0}
+}
+@media(max-width:600px){
+  .about-stack{padding-right:0;padding-bottom:65px}
+  .about-stack>img:first-child{width:100%}
+  .detail-img{width:58%;right:0;bottom:0}
+  .project-badge{right:8px;top:15px;padding:11px 16px}
+  .project-badge strong{font-size:28px}
+  .about-visual{padding:0 0 55px}
+  .about-visual>img:first-child{width:100%}
+  .about-visual .overlap{width:58%;right:0;bottom:0}
+}
+
+/* Final about responsive corrections */
+@media(max-width:900px){
+  .about-stack{padding-right:25px}
+  .about-stack>img:first-child{width:100%}
+  .about-visual{padding:0 25px 45px 0}
+  .about-visual>img:first-child{width:100%}
+}
+@media(max-width:600px){
+  .about-stack{padding-right:0;padding-bottom:58px}
+  .detail-img{width:55%;border-width:5px}
+  .project-badge{right:6px;top:12px;padding:9px 13px}
+  .project-badge strong{font-size:25px}
+  .about-visual{padding:0 0 45px}
+  .about-visual .overlap{width:56%;border-width:5px}
+}
