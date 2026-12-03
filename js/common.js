@@ -133,13 +133,28 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* ================= ACTIVE FIVE-MENU HIGHLIGHT ================= */
   const path = window.location.pathname.toLowerCase();
+  const isAbout = /\/about(\/|$)/.test(path);
+  const isServices = /\/services(\/|$)/.test(path);
+  const isPortfolio = /\/portfolio(\/|$)/.test(path);
+  const isContact = /\/contact(\/|$)/.test(path);
+  const isHome = !isAbout && !isServices && !isPortfolio && !isContact;
+
   document.querySelectorAll('.menu > li > a').forEach(function (link) {
     const href = (link.getAttribute('href') || '').toLowerCase();
-    if (href.includes('/about/') && path.includes('/about/')) link.classList.add('active');
-    if (href.includes('/services/index.html') && path.includes('/services/')) link.classList.add('active');
-    if (href.includes('/portfolio/') && path.includes('/portfolio/')) link.classList.add('active');
-    if (href.includes('/contact/') && path.includes('/contact/')) link.classList.add('active');
-    if (href.includes('/home/') && (path.includes('/home/') || path.endsWith('/index.html') && !path.includes('/about/') && !path.includes('/services/') && !path.includes('/portfolio/') && !path.includes('/contact/'))) link.classList.add('active');
+    const isHomeHref = href === 'index.html' || href === './' || href === '/' || href.endsWith('../index.html') || href.includes('home/index.html');
+    if (href.includes('about/index.html') && isAbout) link.classList.add('active');
+    else if (href.includes('services/index.html') && isServices) link.classList.add('active');
+    else if (href.includes('portfolio/index.html') && isPortfolio) link.classList.add('active');
+    else if (href.includes('contact/index.html') && isContact) link.classList.add('active');
+    else if (isHome && isHomeHref) link.classList.add('active');
+  });
+
+  document.querySelectorAll('.service-dropdown a').forEach(function (link) {
+    const href = (link.getAttribute('href') || '').toLowerCase();
+    const match = href.match(/services\/([^/]+)\//);
+    if (match && path.includes('/services/' + match[1])) {
+      link.classList.add('active');
+    }
   });
 });
 
@@ -164,3 +179,32 @@ document.addEventListener('DOMContentLoaded', function(){
     }
   });
 });
+
+/* ================= FLOATING QUICK-CONTACT BUTTONS ================= */
+/* Edit the three values below to change the number / address everywhere. */
+(function () {
+  var PHONE_DISPLAY = '+91 7978702725';
+  var PHONE_TEL = '+917978702725';
+  var WA_NUMBER = '917978702725';
+  var WA_TEXT = 'Hello Unitech, I need appliance repair service.';
+  var MAP_URL = 'https://www.google.com/maps/search/?api=1&query=' +
+    encodeURIComponent('Sishu Vihar, Patia, Nandankanan Road, Bhubaneswar 751031');
+
+  function init() {
+    if (document.querySelector('.quick-contact')) return;
+    var box = document.createElement('div');
+    box.className = 'quick-contact';
+    box.innerHTML =
+      '<a class="qc-btn qc-call" href="tel:' + PHONE_TEL + '" aria-label="Call ' + PHONE_DISPLAY + '">' +
+        '<i class="fa-solid fa-phone"></i><span class="qc-label">Call Now</span></a>' +
+      '<a class="qc-btn qc-whatsapp" href="https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(WA_TEXT) +
+        '" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">' +
+        '<i class="fa-brands fa-whatsapp"></i><span class="qc-label">WhatsApp</span></a>' +
+      '<a class="qc-btn qc-location" href="' + MAP_URL + '" target="_blank" rel="noopener" aria-label="Open location in Google Maps">' +
+        '<i class="fa-solid fa-location-dot"></i><span class="qc-label">Our Location</span></a>';
+    document.body.appendChild(box);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
