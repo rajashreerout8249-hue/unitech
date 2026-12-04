@@ -599,6 +599,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 /* clickable contact details (phone / email / address) */
 a.contact-link{color:inherit;text-decoration:none}
 a.contact-link:hover{color:var(--yellow);text-decoration:underline}
+<<<<<<< HEAD
 
 /* "All Services" link: mobile menu only */
 .service-dropdown .dd-all{display:none}
@@ -607,3 +608,5 @@ a.contact-link:hover{color:var(--yellow);text-decoration:underline}
   .menu>li.has-dropdown>.service-trigger{padding-right:0}
   .menu>li.has-dropdown>.service-trigger::after{padding:8px 14px;margin-right:-14px}
 }
+=======
+>>>>>>> d6e5e0a31bef4c8aa0adb47b0513eb9ac6058785

@@ -24,9 +24,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     trigger.addEventListener('click', function (event) {
       if (window.innerWidth <= 900) {
+<<<<<<< HEAD
         const rect = trigger.getBoundingClientRect();
         const tappedArrow = (event.clientX >= rect.right - 56);
         if (!tappedArrow) return; /* tap on "Service" text opens the Services page */
+=======
+>>>>>>> d6e5e0a31bef4c8aa0adb47b0513eb9ac6058785
         event.preventDefault();
         const opened = item.classList.toggle('open');
         trigger.setAttribute('aria-expanded', opened ? 'true' : 'false');
@@ -202,7 +205,13 @@ document.addEventListener('DOMContentLoaded', function(){
         '<i class="fa-solid fa-phone"></i><span class="qc-label">Call Now</span></a>' +
       '<a class="qc-btn qc-whatsapp" href="https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(WA_TEXT) +
         '" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">' +
+<<<<<<< HEAD
         '<i class="fa-brands fa-whatsapp"></i><span class="qc-label">WhatsApp</span></a>';
+=======
+        '<i class="fa-brands fa-whatsapp"></i><span class="qc-label">WhatsApp</span></a>' +
+      '<a class="qc-btn qc-location" href="' + MAP_URL + '" target="_blank" rel="noopener" aria-label="Open location in Google Maps">' +
+        '<i class="fa-solid fa-location-dot"></i><span class="qc-label">Our Location</span></a>';
+>>>>>>> d6e5e0a31bef4c8aa0adb47b0513eb9ac6058785
     document.body.appendChild(box);
   }
 

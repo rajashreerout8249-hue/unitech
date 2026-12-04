@@ -440,6 +440,7 @@
   .about-images img{height:auto;max-height:360px}
   .trust-grid>div{padding:27px 22px}
 }
+<<<<<<< HEAD
 
 /* ===== Why Choose Us images (3 unique, equal sizing) ===== */
 .why-images{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
@@ -464,3 +465,5 @@
 @media(prefers-reduced-motion:reduce){
   .home-hero-image img{animation:heroZoomIn 12s ease-in-out infinite alternate!important;transform:scale(1)}
 }
+=======
+>>>>>>> d6e5e0a31bef4c8aa0adb47b0513eb9ac6058785
